@@ -226,34 +226,34 @@ function LandingPage() {
       return {
         key: "slow",
         color: "text-red-500 bg-red-500/10 border-red-500/20",
-        tier: "Developing",
+        tier: t("wpmTier.developing", "Developing"),
       };
     }
     if (val <= 45) {
       return {
         key: "average",
         color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
-        tier: "Everyday Pace",
+        tier: t("wpmTier.everyday", "Everyday Pace"),
       };
     }
     if (val <= 65) {
       return {
         key: "aboveAverage",
         color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
-        tier: "Intermediate",
+        tier: t("wpmTier.intermediate", "Intermediate"),
       };
     }
     if (val <= 85) {
       return {
         key: "pro",
         color: "text-blue-500 bg-blue-500/10 border-blue-500/20",
-        tier: "Fluent",
+        tier: t("wpmTier.fluent", "Fluent"),
       };
     }
     return {
       key: "god",
       color: "text-violet-500 bg-violet-500/10 border-violet-500/20",
-      tier: "Advanced",
+      tier: t("wpmTier.advanced", "Advanced"),
     };
   };
 
@@ -318,7 +318,7 @@ function LandingPage() {
                     <span className="h-2 w-2 rounded-full bg-primary animate-ping" /> {t("mockup.liveEngine", "Live Engine Active")}
                   </span>
                   <span className="flex items-center gap-1 rounded-lg border border-border bg-surface/80 px-2.5 py-1 font-sans text-foreground cursor-pointer hover:border-primary/50 transition-colors">
-                    <Globe className="h-3 w-3 text-primary" /> English ▾
+                    <Globe className="h-3 w-3 text-primary" /> {t("mockup.language", "English")} ▾
                   </span>
                   <span className="flex items-center gap-1 rounded-lg border border-border bg-surface/80 px-2.5 py-1 font-sans text-muted-foreground cursor-pointer hover:border-primary/50 transition-colors">
                     <Upload className="h-3 w-3" /> {t("mockup.upload", "Upload .txt")}
