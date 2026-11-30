@@ -9,6 +9,7 @@
     "ctaSignup": "Create Free Account"
   },
   "mockup": {
+"language": "English",
     "liveEngine": "Live Engine Active",
     "upload": "Upload .txt",
     "duration": "60 Seconds",
@@ -16,6 +17,13 @@
     "accuracy": "Accuracy",
     "cpm": "CPM (Chars)",
     "touchMode": "Touch Typing Mode"
+  },
+  "wpmTier": {
+    "developing": "Developing",
+    "everyday": "Everyday Pace",
+    "intermediate": "Intermediate",
+    "fluent": "Fluent",
+    "advanced": "Advanced"
   },
   "stats": {
     "tests": "1.2M+",
