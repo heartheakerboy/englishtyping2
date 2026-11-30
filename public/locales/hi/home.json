@@ -9,6 +9,7 @@
     "ctaSignup": "मुफ़्त अकाउंट बनाएँ"
   },
   "mockup": {
+"language": "इंग्लिश",
     "liveEngine": "लाइव इंजन सक्रिय",
     "upload": ".txt अपलोड करें",
     "duration": "60 सेकंड",
@@ -16,6 +17,13 @@
     "accuracy": "सटीकता",
     "cpm": "CPM (अक्षर)",
     "touchMode": "टच टाइपिंग मोड"
+  },
+  "wpmTier": {
+    "developing": "शुरुआती",
+    "everyday": "रोज़मर्रा की गति",
+    "intermediate": "मध्यम",
+    "fluent": "धाराप्रवाह",
+    "advanced": "उन्नत"
   },
   "stats": {
     "tests": "1.2M+",
