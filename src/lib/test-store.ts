@@ -36,7 +36,7 @@ export const useTestConfig = create<TestConfigState>()(
   persist(
     (set) => ({
       mode: "time",
-      timeSeconds: 30,
+      timeSeconds: 60,
       wordCount: 50,
       quoteLength: "medium",
       customText: "",
