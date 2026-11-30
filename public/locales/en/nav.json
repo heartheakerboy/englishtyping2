@@ -1,6 +1,7 @@
 {
   "practice": "Practice",
-  "tests": "Tests",
+"typingTests": "Typing Tests",
+    "tests": "Tests",
   "race": "Race",
   "games": "Games",
   "tournaments": "Tournaments",
