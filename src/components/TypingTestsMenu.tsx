@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Clock } from "lucide-react";
@@ -13,6 +14,7 @@ import {
 import { listEnabledDurations } from "@/lib/test-durations.functions";
 
 export function TypingTestsMenu({ triggerClassName }: { triggerClassName?: string }) {
+  const { t } = useTranslation("nav");
   const fetchList = useServerFn(listEnabledDurations);
   const { data } = useQuery({
     queryKey: ["public-durations"],
@@ -29,7 +31,7 @@ export function TypingTestsMenu({ triggerClassName }: { triggerClassName?: strin
           "inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
         }
       >
-        <Clock className="h-3.5 w-3.5" /> Typing Tests{" "}
+        <Clock className="h-3.5 w-3.5" /> {t("typingTests", "Typing Tests")}{" "}
         <ChevronDown className="h-3 w-3 opacity-60" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-60">
