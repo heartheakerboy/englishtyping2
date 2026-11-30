@@ -194,6 +194,8 @@ export function TypingTest({ onFinish }: Props) {
   const handleType = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (finished) return;
     const v = e.target.value;
+    // FIX-08: reject paste/autofill — a genuine keystroke changes the value by at most 1 char.
+    if (v.length - typed.length > 1) return;
     if (!startedAt && v.length > 0) setStartedAt(Date.now());
     setTyped(v);
     const requiresExact = cfg.mode !== "time";
@@ -265,6 +267,8 @@ export function TypingTest({ onFinish }: Props) {
         type="text"
         value={typed}
         onChange={handleType}
+        onPaste={(e) => e.preventDefault()}
+        onDrop={(e) => e.preventDefault()}
         autoFocus
         autoComplete="off"
         autoCapitalize="off"
