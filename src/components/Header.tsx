@@ -20,6 +20,7 @@ import {
   GraduationCap,
   Headphones,
   Scale,
+  Tag,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -152,6 +153,12 @@ export function Header() {
               {t("templates")}
             </span>
           </Link>
+          <Link to="/pricing" className={navLink} activeProps={navActive}>
+            <span className="inline-flex items-center gap-1.5">
+              <Tag className="h-3.5 w-3.5" />
+              {t("pricing")}
+            </span>
+          </Link>
 
 
           {/* Mobile Navigation Drawer (Hamburger Menu) */}
@@ -271,6 +278,14 @@ export function Header() {
                   >
                     <Sparkles className="h-4 w-4 text-primary" />
                     {t("templates")}
+                  </Link>
+                  <Link
+                    to="/pricing"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-md px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+                  >
+                    <Tag className="h-4 w-4 text-primary" />
+                    {t("pricing")}
                   </Link>
                   <Link
                     to="/about"

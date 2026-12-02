@@ -48,15 +48,6 @@ import {
   Star,
 } from "lucide-react";
 
-const LEADERBOARD_DATA = [
-  { rank: 1, name: "shadow_keys", country: "JP", wpm: 187, accuracy: 99.1, badge: "crown" },
-  { rank: 2, name: "velocirapter", country: "US", wpm: 172, accuracy: 98.6, badge: "gold" },
-  { rank: 3, name: "key_wizard_in", country: "IN", wpm: 164, accuracy: 97.9, badge: "silver" },
-  { rank: 4, name: "pixel_typer", country: "DE", wpm: 158, accuracy: 98.2, badge: "bronze" },
-  { rank: 5, name: "swift_fingers", country: "BR", wpm: 151, accuracy: 96.8, badge: "none" },
-  { rank: 6, name: "qwerty_ninja", country: "KR", wpm: 147, accuracy: 97.4, badge: "none" },
-  { rank: 7, name: "type_storm", country: "FR", wpm: 143, accuracy: 96.1, badge: "none" },
-];
 const FLAG_MAP: Record<string, string> = {
   JP: "🇯🇵", US: "🇺🇸", IN: "🇮🇳", DE: "🇩🇪", BR: "🇧🇷", KR: "🇰🇷", FR: "🇫🇷",
 };
@@ -205,7 +196,7 @@ function LandingPage() {
   });
   const items = durationItems ?? [];
 
-  // Real leaderboard preview (falls back to demo data when empty/offline)
+  // Real leaderboard preview only — no demo data (FIX-02: fake names misled visitors when the DB was empty)
   const fetchLeaderboardPreview = useServerFn(leaderboard);
   const { data: leaderboardRows } = useQuery({
     queryKey: ["home-leaderboard-preview"],
@@ -224,7 +215,7 @@ function LandingPage() {
           badge:
             i === 0 ? "crown" : i === 1 ? "gold" : i === 2 ? "silver" : i === 3 ? "bronze" : "none",
         }))
-      : LEADERBOARD_DATA;
+      : [];
   const _rawArticles = t("seoBlock.articles", { returnObjects: true });
   const seoArticles: Array<{ title: string; body: string }> = Array.isArray(_rawArticles) ? _rawArticles : [];
 
@@ -235,34 +226,34 @@ function LandingPage() {
       return {
         key: "slow",
         color: "text-red-500 bg-red-500/10 border-red-500/20",
-        tier: "Developing",
+        tier: t("wpmTier.developing", "Developing"),
       };
     }
     if (val <= 45) {
       return {
         key: "average",
         color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
-        tier: "Everyday Pace",
+        tier: t("wpmTier.everyday", "Everyday Pace"),
       };
     }
     if (val <= 65) {
       return {
         key: "aboveAverage",
         color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
-        tier: "Intermediate",
+        tier: t("wpmTier.intermediate", "Intermediate"),
       };
     }
     if (val <= 85) {
       return {
         key: "pro",
         color: "text-blue-500 bg-blue-500/10 border-blue-500/20",
-        tier: "Fluent",
+        tier: t("wpmTier.fluent", "Fluent"),
       };
     }
     return {
       key: "god",
       color: "text-violet-500 bg-violet-500/10 border-violet-500/20",
-      tier: "Advanced",
+      tier: t("wpmTier.advanced", "Advanced"),
     };
   };
 
@@ -327,7 +318,7 @@ function LandingPage() {
                     <span className="h-2 w-2 rounded-full bg-primary animate-ping" /> {t("mockup.liveEngine", "Live Engine Active")}
                   </span>
                   <span className="flex items-center gap-1 rounded-lg border border-border bg-surface/80 px-2.5 py-1 font-sans text-foreground cursor-pointer hover:border-primary/50 transition-colors">
-                    <Globe className="h-3 w-3 text-primary" /> English ▾
+                    <Globe className="h-3 w-3 text-primary" /> {t("mockup.language", "English")} ▾
                   </span>
                   <span className="flex items-center gap-1 rounded-lg border border-border bg-surface/80 px-2.5 py-1 font-sans text-muted-foreground cursor-pointer hover:border-primary/50 transition-colors">
                     <Upload className="h-3 w-3" /> {t("mockup.upload", "Upload .txt")}
@@ -522,6 +513,11 @@ function LandingPage() {
               <div className="grid grid-cols-[2.5rem_1fr_auto_auto] items-center gap-4 border-b border-border/50 bg-secondary/30 px-5 py-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 <span>#</span><span>{t("leaderboard.typist", "Typist")}</span><span className="text-right hidden sm:block">{t("leaderboard.wpm", "WPM")}</span><span className="text-right">{t("leaderboard.acc", "Acc.")}</span>
               </div>
+              {leaders.length === 0 && (
+                <div className="px-5 py-8 text-center text-sm text-muted-foreground">
+                  No scores yet — be the first to take the test.
+                </div>
+              )}
               {leaders.map((entry, i) => (
                 <motion.div
                   key={entry.rank}

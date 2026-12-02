@@ -45,6 +45,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/what-is-a-good-typing-speed", changefreq: "weekly", priority: "0.8", lastmod: "2026-09-24T00:00:00.000Z" },
           { path: "/templates", changefreq: "daily", priority: "0.8" },
           { path: "/about", changefreq: "monthly", priority: "0.7" },
+          { path: "/pricing", changefreq: "monthly", priority: "0.6" },
           { path: "/methodology", changefreq: "monthly", priority: "0.8" },
           { path: "/editorial-policy", changefreq: "monthly", priority: "0.7" },
           { path: "/report-error", changefreq: "monthly", priority: "0.5" },
